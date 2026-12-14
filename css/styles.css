@@ -283,13 +283,12 @@ body.menu-open .nav .wordmark-bottom { color: var(--copper-soft); }
   background: var(--walnut);
 }
 .hero-frame img {
-  /* Más alta que el marco: el recorte inferior deja fuera el sello de la fuente */
-  width: 100%; height: 135%; max-width: none;
-  object-fit: cover; object-position: 50% 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 30% 50%;
 }
 .hero-frame::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(21,18,14,.15) 0%, rgba(21,18,14,0) 30%, rgba(21,18,14,.55) 66%, var(--carbon) 97%);
+  background: linear-gradient(180deg, rgba(21,18,14,.15) 0%, rgba(21,18,14,0) 25%, rgba(21,18,14,.72) 58%, var(--carbon) 92%);
 }
 .hero-tag {
   position: absolute; z-index: 3; top: 18px; right: var(--gutter);
@@ -362,7 +361,7 @@ body.menu-open .nav .wordmark-bottom { color: var(--copper-soft); }
     box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);
   }
   .hero-frame::after { background: linear-gradient(180deg, rgba(21,18,14,0) 60%, rgba(21,18,14,.35)); }
-  .hero-frame img { height: 145%; object-position: 50% 0; }
+  .hero-frame img { object-position: 28% 50%; }
   .hero-media::before {
     content: ""; position: absolute; inset: -18px 18px 18px -18px;
     border: 1px solid rgba(214,166,121,.35); pointer-events: none;
@@ -406,9 +405,6 @@ body.menu-open .nav .wordmark-bottom { color: var(--copper-soft); }
 .frame-portrait { aspect-ratio: 4 / 5; }
 .frame-square { aspect-ratio: 1 / 1; }
 .frame-landscape { aspect-ratio: 3 / 2; }
-/* Recorte seguro: la imagen es más alta que el marco y se ancla arriba,
-   para que el sello de la fuente (esquina inferior) quede fuera. */
-.frame img.crop-top { height: 140%; max-width: none; object-position: 50% 0; }
 
 .caption {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px;
@@ -477,17 +473,15 @@ body.menu-open .nav .wordmark-bottom { color: var(--copper-soft); }
 }
 
 @media (min-width: 700px) {
-  .dish-list { grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
-  .dish:nth-child(2) { margin-top: 72px; }
-  .dish:nth-child(3) { margin-top: 28px; }
+  .dish-list { grid-template-columns: repeat(2, 1fr); gap: 40px; align-items: start; max-width: 1040px; }
+  .dish:nth-child(2) { margin-top: 96px; }
   .dish-tag { padding-right: 0; }
   .dish-num { position: static; display: block; margin-bottom: 14px; font-size: 48px; }
   .dish-copy { padding-top: 20px; }
 }
 @media (min-width: 1100px) {
-  .dish-list { gap: 48px; }
-  .dish:nth-child(2) { margin-top: 110px; }
-  .dish:nth-child(3) { margin-top: 44px; }
+  .dish-list { gap: 72px; margin-inline: auto; }
+  .dish:nth-child(2) { margin-top: 140px; }
 }
 
 /* Banda de la barra */

@@ -198,8 +198,12 @@
         return "Tenemos cocina tradicional, tapas y raciones, pero no dispongo de una carta de precios actualizada. Para conocer el precio de cada plato o el menú del día, puedes llamar al nueve uno tres, dos cuatro, uno tres, dos dos.";
       }
 
-      if (includesAny(q, ["oreja", "especialidad", "especialidades", "tapa", "tapas", "racion", "raciones", "pulpo", "comida", "comer", "plato", "platos", "cocina"])) {
-        return "El Mesón de la Oreja es conocido por su cocina tradicional y sus tapas y raciones. Entre las especialidades que mostramos están la oreja y otros platos como el pulpo. La disponibilidad puede cambiar, así que pregunta al restaurante por la carta del día.";
+      if (includesAny(q, ["pulpo"])) {
+        return "Ahora mismo el pulpo no está en nuestra carta. Te recomendamos probar la oreja y nuestras tapas y raciones. Para conocer la carta del día, puedes llamar al nueve uno tres, dos cuatro, uno tres, dos dos.";
+      }
+
+      if (includesAny(q, ["oreja", "especialidad", "especialidades", "tapa", "tapas", "racion", "raciones", "comida", "comer", "plato", "platos", "cocina"])) {
+        return "El Mesón de la Oreja es conocido por su cocina tradicional y sus tapas y raciones. Entre nuestras especialidades está la oreja, que da nombre a la casa. La disponibilidad puede cambiar, así que pregunta al restaurante por la carta del día.";
       }
 
       if (includesAny(q, ["aparcamiento", "parking", "aparcar", "metro", "autobus", "transporte"])) {
