@@ -61,6 +61,16 @@
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+  <!-- Cortina de entrada (solo primera visita de la sesión; se oculta sola aunque falle JS) -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-mark">
+      <span class="intro-line"><span>El Mesón</span></span>
+      <span class="intro-line intro-line-em"><span>de la Oreja</span></span>
+      <span class="intro-rule"></span>
+      <span class="intro-place">San Blas · Madrid</span>
+    </div>
+  </div>
+
   <!-- SVG sprite: iconos de línea propios (sustituyen a los emojis) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
@@ -89,7 +99,7 @@
         <a href="#premio">Premio</a>
         <a href="#visitanos">Visítanos</a>
       </nav>
-      <a class="nav-call" href="tel:+34913241322">
+      <a class="nav-call" data-magnetic href="tel:+34913241322">
         <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
         <span>913 24 13 22</span>
       </a>
@@ -97,6 +107,7 @@
         <span></span><span></span>
       </button>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
   </header>
 
   <!-- Menú móvil a pantalla completa -->
@@ -108,7 +119,7 @@
       <a href="#visitanos"><small>04</small>Cómo llegar</a>
     </nav>
     <div class="mobile-menu-foot">
-      <a class="button button-copper" href="tel:+34913241322">
+      <a class="button button-copper" data-magnetic href="tel:+34913241322">
         <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Llamar al 913 24 13 22
       </a>
       <p>Calle de Longares, 32 · San Blas-Canillejas, Madrid</p>
@@ -119,12 +130,12 @@
     <!-- HERO -->
     <section class="hero grain" id="inicio">
       <div class="hero-inner">
-        <div class="hero-copy-wrap">
+        <div class="hero-copy-wrap" id="heroCopy">
           <p class="kicker reveal">Un clásico de San Blas</p>
-          <h1 class="hero-title reveal">El sabor de Madrid, <em>de toda la vida.</em></h1>
+          <h1 class="hero-title reveal split">El sabor de Madrid, <em>de toda la vida.</em></h1>
           <p class="hero-copy reveal">Cocina tradicional, buenas tapas y el ambiente de un auténtico mesón madrileño. Ven a disfrutar de los sabores que nunca pasan de moda.</p>
           <div class="hero-actions reveal">
-            <a class="button button-copper" href="tel:+34913241322">
+            <a class="button button-copper" data-magnetic href="tel:+34913241322">
               <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Llamar al mesón
             </a>
             <a class="button button-ghost" href="#especialidades">
@@ -157,8 +168,9 @@
 
     <!-- LEMA -->
     <div class="motto">
-      <div class="motto-inner">
-        <span>Cocina casera</span><i></i><span>Tradición madrileña</span><i></i><span>Tapas y raciones</span><i></i><span>Un lugar para volver</span>
+      <div class="motto-track">
+        <div class="motto-group"><span>Cocina casera</span><i></i><span>Tradición madrileña</span><i></i><span>Tapas y raciones</span><i></i><span>Un lugar para volver</span><i></i></div>
+        <div class="motto-group" aria-hidden="true"><span>Cocina casera</span><i></i><span>Tradición madrileña</span><i></i><span>Tapas y raciones</span><i></i><span>Un lugar para volver</span><i></i></div>
       </div>
     </div>
 
@@ -174,7 +186,7 @@
 
         <div class="story-copy">
           <p class="section-index reveal"><span>01</span>Nuestra historia</p>
-          <h2 class="display reveal">La tradición se sirve <em>en la mesa.</em></h2>
+          <h2 class="display reveal split">La tradición se sirve <em>en la mesa.</em></h2>
           <div class="prose reveal">
             <p class="lead">Hay lugares a los que uno vuelve por la comida, por el ambiente y por la forma en que te reciben. El Mesón de la Oreja es uno de esos sitios que mantienen vivo el espíritu de la cocina tradicional.</p>
             <p>En San Blas seguimos apostando por las tapas, las raciones y los sabores de siempre. Un lugar para reunirse, compartir y disfrutar sin complicaciones.</p>
@@ -189,13 +201,13 @@
       <div class="container">
         <header class="section-head">
           <p class="section-index reveal"><span>02</span>De nuestra cocina</p>
-          <h2 class="display reveal">Sabores que hablan <em>por sí solos.</em></h2>
+          <h2 class="display reveal split">Sabores que hablan <em>por sí solos.</em></h2>
           <p class="section-intro reveal">Tapas, raciones y recetas que forman parte de la cultura gastronómica madrileña. Pregúntanos por la disponibilidad de cada plato.</p>
         </header>
 
         <ol class="dish-list">
           <li class="dish">
-            <figure class="dish-media reveal-image">
+            <figure class="dish-media reveal-image" data-parallax="0.05" data-parallax-min="1100">
               <div class="frame frame-square">
                 <img src="/assets/img/oreja-640.webp" srcset="/assets/img/oreja-640.webp 640w, /assets/img/oreja-774.webp 774w" sizes="(min-width: 700px) 32vw, 100vw" alt="Ración de oreja en salsa sobre la barra de El Mesón de la Oreja" width="774" height="1680" loading="lazy" decoding="async" style="object-position: 50% 63%">
               </div>
@@ -208,7 +220,7 @@
             </div>
           </li>
           <li class="dish">
-            <figure class="dish-media reveal-image">
+            <figure class="dish-media reveal-image" data-parallax="-0.03" data-parallax-min="1100">
               <div class="frame frame-square">
                 <img src="/assets/img/barra-pinchos-640.webp" srcset="/assets/img/barra-pinchos-640.webp 640w, /assets/img/barra-pinchos-1200.webp 1200w" sizes="(min-width: 700px) 58vw, 183vw" alt="Selección de tapas y pinchos sobre la barra del restaurante" width="1200" height="656" loading="lazy" decoding="async" style="object-position: 28% 50%">
               </div>
@@ -221,7 +233,7 @@
             </div>
           </li>
           <li class="dish">
-            <figure class="dish-media reveal-image">
+            <figure class="dish-media reveal-image" data-parallax="0.08" data-parallax-min="1100">
               <div class="frame frame-square">
                 <img src="/assets/img/pulpo-640.webp" srcset="/assets/img/pulpo-640.webp 640w, /assets/img/pulpo-1200.webp 1200w" sizes="(min-width: 700px) 34vw, 105vw" class="crop-top" alt="Pulpo sobre crema servido en el restaurante" width="1200" height="1600" loading="lazy" decoding="async">
               </div>
@@ -246,7 +258,7 @@
       </div>
       <div class="container bar-band-inner">
         <p class="kicker reveal">La barra</p>
-        <h2 class="bar-band-title reveal" id="barTitle">Un lugar para <em>volver.</em></h2>
+        <h2 class="bar-band-title reveal split" id="barTitle" data-drift>Un lugar para <em>volver.</em></h2>
         <ul class="pillars">
           <li class="reveal"><span>I</span><strong>Cocina casera</strong>Los sabores de siempre, sin complicaciones.</li>
           <li class="reveal"><span>II</span><strong>Para compartir</strong>Tapas y raciones para reunirse alrededor de la mesa.</li>
@@ -260,7 +272,7 @@
       <div class="container award-grid">
         <div class="award-copy">
           <p class="section-index reveal"><span>03</span>Un recuerdo especial</p>
-          <h2 class="display reveal">El reconocimiento al <em>trabajo bien hecho.</em></h2>
+          <h2 class="display reveal split">El reconocimiento al <em>trabajo bien hecho.</em></h2>
           <p class="reveal">La tradición también se construye con esfuerzo, cariño por la cocina y el apoyo de quienes se sientan a nuestra mesa. Recordamos con orgullo nuestro reconocimiento en la Ruta de Tapas de San Blas.</p>
           <div class="award-seal reveal">
             <span class="award-seal-year">2016</span>
@@ -281,7 +293,7 @@
       <div class="container visit-grid">
         <div class="visit-copy">
           <p class="section-index reveal"><span>04</span>Ven a conocernos</p>
-          <h2 class="display reveal">Estamos en <em>San Blas.</em></h2>
+          <h2 class="display reveal split">Estamos en <em>San Blas.</em></h2>
           <p class="reveal">Te esperamos en el barrio para disfrutar de la cocina tradicional. Si tienes dudas sobre el horario, los precios o los platos, llámanos o pregunta a nuestro asistente de voz.</p>
 
           <dl class="details reveal">
@@ -322,10 +334,10 @@
     <section class="closing grain">
       <div class="container closing-inner">
         <p class="kicker reveal">¿Tienes alguna pregunta?</p>
-        <h2 class="display reveal">Estamos aquí <em>para ayudarte.</em></h2>
+        <h2 class="display reveal split">Estamos aquí <em>para ayudarte.</em></h2>
         <p class="reveal">Pregunta a nuestro asistente de voz por la dirección, los horarios, las especialidades o cómo contactar con el restaurante.</p>
         <div class="closing-actions reveal">
-          <button class="button button-copper" type="button" data-open-voice>
+          <button class="button button-copper" data-magnetic type="button" data-open-voice>
             <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> Hablar con el asistente
           </button>
           <a class="button button-ghost" href="tel:+34913241322">
@@ -363,6 +375,7 @@
         <a href="#visitanos">Cómo llegar</a>
       </nav>
     </div>
+    <div class="footer-giant reveal split" aria-hidden="true">El Mesón <em>de la Oreja</em></div>
     <div class="container footer-bottom">
       <span>© <span id="year">2026</span> El Mesón de la Oreja</span>
       <a href="#inicio">Volver arriba ↑</a>
