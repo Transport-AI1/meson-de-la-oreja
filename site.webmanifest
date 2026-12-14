@@ -1,0 +1,9 @@
+{
+  "name": "El Mesón de la Oreja",
+  "short_name": "Mesón Oreja",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbf8f2",
+  "theme_color": "#15120e",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

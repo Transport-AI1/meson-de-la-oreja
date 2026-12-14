@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meson-de-la-oreja-eta.vercel.app/sitemap.xml
