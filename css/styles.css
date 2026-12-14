@@ -419,6 +419,16 @@ body.menu-open .nav .wordmark-bottom { color: var(--copper-soft); }
 .caption-plain span { letter-spacing: .04em; text-transform: none; font-weight: 500; font-size: 13px; }
 
 /* Historia */
+.story-photos { position: relative; }
+.story-inset {
+  position: absolute; right: -6px; bottom: -36px; width: 42%;
+  border: 6px solid var(--paper); box-shadow: 0 24px 50px -20px rgba(28,24,20,.45);
+}
+.story-photos + .caption { margin-top: 52px; }
+@media (min-width: 900px) {
+  .story-inset { right: -22%; bottom: -48px; width: 46%; border-width: 8px; }
+  .story-photos + .caption { margin-top: 64px; max-width: 70%; }
+}
 .story-grid { display: grid; gap: 48px; }
 .prose { display: grid; gap: 18px; max-width: 36em; }
 .prose p { color: var(--muted); font-size: 16.5px; line-height: 1.8; }
