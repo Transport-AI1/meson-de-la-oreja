@@ -31,6 +31,7 @@
   <link rel="preload" as="image" type="image/webp" href="/assets/img/barra-pinchos-1200.webp" imagesrcset="/assets/img/barra-pinchos-640.webp 640w, /assets/img/barra-pinchos-1200.webp 1200w" imagesizes="(min-width: 980px) 1060px, 230vw" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/reservas.css">
 
   <script type="application/ld+json">
   {
@@ -80,6 +81,10 @@
     <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-mesa" viewBox="0 0 24 24"><path d="M3.5 9.5h17M6 9.5 5 19M18 9.5l1 9.5M12 9.5V19M8.5 6.5a3.5 3.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11h-8.5L7 20v-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/></symbol>
   </svg>
 
@@ -97,6 +102,7 @@
         <a href="#historia">Historia</a>
         <a href="#especialidades">Especialidades</a>
         <a href="#premio">Premio</a>
+        <a href="#reservar">Reservar</a>
         <a href="#visitanos">Visítanos</a>
       </nav>
       <a class="nav-call" data-magnetic href="tel:+34913241322">
@@ -116,7 +122,8 @@
       <a href="#historia"><small>01</small>Nuestra historia</a>
       <a href="#especialidades"><small>02</small>Especialidades</a>
       <a href="#premio"><small>03</small>Nuestro premio</a>
-      <a href="#visitanos"><small>04</small>Cómo llegar</a>
+      <a href="#reservar"><small>04</small>Reservar mesa</a>
+      <a href="#visitanos"><small>05</small>Cómo llegar</a>
     </nav>
     <div class="mobile-menu-foot">
       <a class="button button-copper" data-magnetic href="tel:+34913241322">
@@ -135,16 +142,16 @@
           <h1 class="hero-title reveal split">El sabor de Madrid, <em>de toda la vida.</em></h1>
           <p class="hero-copy reveal">Cocina tradicional, buenas tapas y el ambiente de un auténtico mesón madrileño. Ven a disfrutar de los sabores que nunca pasan de moda.</p>
           <div class="hero-actions reveal">
-            <a class="button button-copper" data-magnetic href="tel:+34913241322">
-              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Llamar al mesón
+            <a class="button button-copper" data-magnetic href="#reservar">
+              <svg class="icon" aria-hidden="true"><use href="#i-mesa"/></svg> Reservar mesa
             </a>
-            <a class="button button-ghost" href="#especialidades">
-              Descubre la cocina <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <a class="button button-ghost" href="tel:+34913241322">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Llamar al mesón
             </a>
           </div>
           <button class="hero-voice reveal" type="button" data-open-voice>
-            <span class="hero-voice-icon"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span>
-            <span><strong>Habla con nuestro asistente</strong><small>Dirección, horario, teléfono y especialidades</small></span>
+            <span class="hero-voice-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <span><strong>Pregunta a nuestro asistente, 24 h</strong><small>Reserva mesa, cómo llegar y especialidades</small></span>
           </button>
         </div>
 
@@ -280,13 +287,73 @@
       </div>
     </section>
 
+    <!-- RESERVAR -->
+    <section class="section booking grain" id="reservar">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <p class="section-index reveal"><span>04</span>Reserva tu mesa</p>
+          <h2 class="display reveal split">Te guardamos <em>un sitio.</em></h2>
+          <p class="booking-lead reveal">Elige cuántos sois, el día y la hora. Solo te enseñamos las horas en las que hay mesa.</p>
+          <button type="button" class="booking-talk reveal" data-open-voice>O resérvala hablando con el asistente</button>
+
+          <!-- La comanda: se va escribiendo sola con lo que eliges -->
+          <div class="ticket-wrap reveal">
+            <div class="ticket" id="ticket" aria-live="polite">
+              <p class="ticket-head">El Mesón <em>de la Oreja</em></p>
+              <dl>
+                <div><dt>Mesa para</dt><dd data-t="personas">—</dd></div>
+                <div><dt>Día</dt><dd data-t="fecha">—</dd></div>
+                <div><dt>Hora</dt><dd data-t="hora">—</dd></div>
+                <div><dt>A nombre de</dt><dd data-t="nombre">—</dd></div>
+              </dl>
+              <p class="ticket-foot" data-t="pie">Calle de Longares, 32 · San Blas</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="booking-form" id="reservaForm" novalidate>
+          <noscript><p>Para reservar por la web necesitas JavaScript. También puedes llamar al 913 24 13 22.</p></noscript>
+          <p class="booking-provisional" id="reservaAviso" hidden>Horario de reservas orientativo: el mesón te confirma la hora.</p>
+
+          <fieldset class="booking-step">
+            <legend><span>1</span>¿Cuántos sois?</legend>
+            <div class="pills" id="rPersonas"></div>
+            <p class="booking-hint" id="rGrupo"></p>
+          </fieldset>
+
+          <fieldset class="booking-step">
+            <legend><span>2</span>¿Qué día?</legend>
+            <div class="days" id="rDias"></div>
+            <label class="booking-other">Otro día <input type="date" id="rOtro"></label>
+          </fieldset>
+
+          <fieldset class="booking-step">
+            <legend><span>3</span>¿A qué hora?</legend>
+            <div id="rHoras" class="hours" aria-live="polite"><p class="booking-hint">Elige antes el día.</p></div>
+          </fieldset>
+
+          <fieldset class="booking-step booking-data" id="rDatos" disabled>
+            <legend><span>4</span>Tus datos</legend>
+            <label>Nombre <input name="nombre" autocomplete="name" maxlength="60" required></label>
+            <label>Teléfono <input name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" required></label>
+            <label class="full">¿Algo que debamos saber? <small>Opcional</small><textarea name="nota" rows="2" maxlength="300" placeholder="Alergias, una trona, un cumpleaños…"></textarea></label>
+            <label class="trampa" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off"></label>
+            <label class="check full"><input type="checkbox" name="consentimiento" required><span>Acepto que El Mesón de la Oreja use estos datos solo para gestionar mi reserva.</span></label>
+          </fieldset>
+
+          <p class="booking-error" id="rError" role="alert"></p>
+          <button class="button button-copper booking-send" type="submit" disabled>Elige mesa para continuar</button>
+        </form>
+      </div>
+    </section>
+
     <!-- VISÍTANOS -->
     <section class="section visit" id="visitanos">
       <div class="container visit-grid">
         <div class="visit-copy">
-          <p class="section-index reveal"><span>04</span>Ven a conocernos</p>
+          <p class="section-index reveal"><span>05</span>Ven a conocernos</p>
           <h2 class="display reveal split">Estamos en <em>San Blas.</em></h2>
-          <p class="reveal">Te esperamos en el barrio para disfrutar de la cocina tradicional. Si tienes dudas sobre el horario, los precios o los platos, llámanos o pregunta a nuestro asistente de voz.</p>
+          <p class="reveal">Te esperamos en el barrio para disfrutar de la cocina tradicional. Si tienes dudas sobre el horario, los precios o los platos, llámanos o pregunta a nuestro asistente.</p>
 
           <dl class="details reveal">
             <div><dt>Dirección</dt><dd>Calle de Longares, 32<small>San Blas-Canillejas, Madrid</small></dd></div>
@@ -327,10 +394,10 @@
       <div class="container closing-inner">
         <p class="kicker reveal">¿Tienes alguna pregunta?</p>
         <h2 class="display reveal split">Estamos aquí <em>para ayudarte.</em></h2>
-        <p class="reveal">Pregunta a nuestro asistente de voz por la dirección, los horarios, las especialidades o cómo contactar con el restaurante.</p>
+        <p class="reveal">Nuestro asistente contesta a cualquier hora, escribiendo o de viva voz: te reserva mesa, te dice cómo llegar y te cuenta las especialidades.</p>
         <div class="closing-actions reveal">
           <button class="button button-copper" data-magnetic type="button" data-open-voice>
-            <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> Hablar con el asistente
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Hablar con el asistente
           </button>
           <a class="button button-ghost" href="tel:+34913241322">
             <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> 913 24 13 22
@@ -364,6 +431,7 @@
         <a href="#historia">Nuestra historia</a>
         <a href="#especialidades">Especialidades</a>
         <a href="#premio">Nuestro premio</a>
+        <a href="#reservar">Reservar mesa</a>
         <a href="#visitanos">Cómo llegar</a>
       </nav>
     </div>
@@ -376,41 +444,42 @@
 
   <!-- Barra de acción móvil -->
   <nav class="action-bar" aria-label="Acciones rápidas">
+    <a href="#reservar"><svg class="icon" aria-hidden="true"><use href="#i-mesa"/></svg><span>Reservar</span></a>
     <a href="tel:+34913241322"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Llamar</span></a>
-    <a href="https://www.google.com/maps/search/?api=1&query=El+Meson+de+la+Oreja+Calle+Longares+32+Madrid" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Cómo llegar</span></a>
-    <button type="button" data-open-voice><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>Asistente</span></button>
+    <a href="https://www.google.com/maps/search/?api=1&query=El+Meson+de+la+Oreja+Calle+Longares+32+Madrid" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Llegar</span></a>
+    <button type="button" data-open-voice><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Asistente</span></button>
   </nav>
 
   <!-- Lanzador de escritorio -->
-  <button class="voice-launcher" type="button" data-open-voice aria-label="Hablar con el asistente de voz">
-    <span class="voice-launcher-icon" aria-hidden="true"><svg class="icon"><use href="#i-mic"/></svg></span>
-    <span class="voice-launcher-text"><strong>Asistente de voz</strong><small>¿En qué podemos ayudarte?</small></span>
+  <button class="voice-launcher" type="button" data-open-voice aria-label="Abrir el asistente">
+    <span class="voice-launcher-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+    <span class="voice-launcher-text"><strong>Asistente 24 h</strong><small>Reserva mesa o pregunta</small></span>
   </button>
 
-  <!-- ASISTENTE DE VOZ -->
-  <div class="voice-overlay" id="voiceOverlay" aria-hidden="true">
-    <section class="voice-panel" role="dialog" aria-modal="true" aria-labelledby="voiceTitle">
-      <button class="voice-close" id="voiceClose" type="button" aria-label="Cerrar asistente">
-        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
-      </button>
-      <p class="voice-kicker">El Mesón de la Oreja</p>
-      <h2 id="voiceTitle">Hablemos.</h2>
-      <p class="voice-intro">Pregúntame por la ubicación, los horarios, el teléfono o nuestras especialidades.</p>
-      <div class="voice-orb" id="voiceOrb" aria-hidden="true">
-        <svg class="icon orb-idle"><use href="#i-mic"/></svg>
-        <svg class="icon orb-listening"><use href="#i-dot"/></svg>
-        <svg class="icon orb-speaking"><use href="#i-wave"/></svg>
-      </div>
-      <div class="voice-status" id="voiceStatus" role="status" aria-live="polite">Pulsa el botón y haz tu pregunta.</div>
-      <p class="voice-answer" id="voiceAnswer" aria-live="polite">¡Hola! Soy el asistente de voz del Mesón de la Oreja. ¿Qué te gustaría saber?</p>
-      <button class="voice-main-button" id="voiceStart" type="button">Hablar ahora</button>
-      <button class="voice-stop-button" id="voiceStop" type="button">Detener voz</button>
-      <p class="voice-hint" id="voiceHint">Permite el acceso al micrófono cuando tu navegador lo solicite.</p>
-      <p class="voice-privacy">La voz se procesa mediante las funciones disponibles en tu navegador. No introduzcas datos personales ni información confidencial.</p>
+  <!-- ASISTENTE 24 H (texto y voz, sin servicios externos) -->
+  <div class="chat-overlay" id="chat" aria-hidden="true">
+    <section class="chat" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+      <header class="chat-head">
+        <div>
+          <p class="chat-kicker"><i></i>Contesta a cualquier hora</p>
+          <h2 id="chatTitle">El asistente <em>del mesón</em></h2>
+        </div>
+        <button type="button" id="chatVoz" class="chat-round" aria-pressed="false" aria-label="Leer las respuestas en voz alta"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
+        <button type="button" id="chatCerrar" class="chat-round" aria-label="Cerrar asistente"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite" tabindex="0" aria-label="Conversación"></div>
+      <div class="chat-options" id="chatOpciones"></div>
+      <form class="chat-form" id="chatForm">
+        <button type="button" id="chatMic" class="chat-mic" aria-label="Hablar" hidden><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
+        <input id="chatTexto" type="text" maxlength="300" autocomplete="off" placeholder="Escribe aquí…" aria-label="Escribe tu mensaje" enterkeyhint="send">
+        <button type="submit" class="chat-send" aria-label="Enviar"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+      <p class="chat-legal">Asistente automático. La voz la procesa tu navegador. Para lo urgente, <a href="tel:+34913241322">913 24 13 22</a>.</p>
     </section>
   </div>
 
   <script src="/js/main.js" defer></script>
-  <script src="/js/voice.js" defer></script>
+  <script src="/js/reservar.js" type="module"></script>
+  <script src="/js/chat.js" type="module"></script>
 </body>
 </html>

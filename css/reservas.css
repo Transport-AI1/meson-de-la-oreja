@@ -1,0 +1,164 @@
+/* El Mesón de la Oreja — reserva de mesa y asistente. Usa las variables de styles.css */
+
+/* ---------- Sección de reserva ---------- */
+.booking { background: var(--walnut); color: var(--ivory); }
+.booking .section-index { color: var(--muted-light); }
+.booking .section-index span, .booking .display em { color: var(--copper-soft); }
+.booking-grid { position: relative; z-index: 3; display: grid; gap: 44px; }
+.booking-lead { max-width: 30em; color: var(--muted-light); font-size: 16.5px; line-height: 1.8; }
+
+.ticket-wrap { margin-top: 36px; filter: drop-shadow(0 22px 34px rgba(0,0,0,.35)); }
+.ticket {
+  --d1: 7px;
+  max-width: 340px; padding: 26px 26px 34px; background: var(--paper); color: var(--ink); transform: rotate(-1.6deg);
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--d1)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--d1)) 51% repeat-x;
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--d1)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--d1)) 51% repeat-x;
+  transition: transform .7s var(--ease-expo);
+}
+.ticket.is-done { transform: rotate(0) scale(1.03); }
+.ticket-head { padding-bottom: 14px; border-bottom: 1px dashed var(--line); font-family: var(--serif); font-size: 21px; font-weight: 600; text-align: center; }
+.ticket-head em { color: var(--copper); font-weight: 400; }
+.ticket dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-bottom: 1px dotted var(--line); }
+.ticket dt { flex-shrink: 0; color: var(--muted); font-size: 12.5px; }
+.ticket dd { min-width: 0; overflow-wrap: anywhere; font-family: var(--serif); font-size: 17px; text-align: right; }
+.ticket-foot { margin-top: 14px; color: var(--tobacco); font-size: 12.5px; font-weight: 600; text-align: center; }
+.ticket .escrito { animation: escribir .5s var(--ease) both; }
+@keyframes escribir { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+.booking-form { position: relative; min-width: 0; padding: clamp(22px, 4vw, 44px); background: var(--paper); color: var(--ink); border-top: 3px solid var(--copper); }
+.booking-provisional { margin-bottom: 24px; padding: 11px 14px; background: var(--cream); color: #5c3d28; font-size: 13.5px; line-height: 1.5; }
+.booking-step { min-width: 0; margin: 0 0 30px; padding: 0; border: 0; transition: opacity .4s; }
+.booking-step:disabled { opacity: .42; }
+.booking-step legend { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; padding: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+.booking-step legend span { color: var(--copper); font-size: 16px; font-style: italic; }
+.booking-hint { margin-top: 10px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { position: relative; cursor: pointer; }
+.pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.pill span {
+  display: grid; place-items: center; min-width: 46px; min-height: 46px; padding: 0 12px;
+  border: 1px solid var(--line); background: #fff; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: background-color .25s, color .25s, border-color .25s, transform .25s var(--ease);
+}
+.pill:hover span { border-color: var(--copper); }
+.pill input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--ivory); }
+.pill input:focus-visible + span { outline: 2px solid var(--copper); outline-offset: 2px; }
+.pill.is-off { cursor: not-allowed; }
+.pill.is-off span { border-style: dashed; border-color: var(--line); background: transparent; color: #8a8175; }
+.hours .pill span { min-width: 68px; align-content: center; animation: rise-in .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 35ms); }
+.hours .pill small { font-size: 10.5px; font-weight: 500; line-height: 1.1; }
+.hours .is-off span { text-decoration: line-through; }
+.hours .is-off small { display: inline-block; text-decoration: none; }
+.hours-group + .hours-group { margin-top: 18px; }
+.hours-group > p { margin-bottom: 8px; color: var(--tobacco); font-size: 13px; font-weight: 700; }
+.hours { min-height: 46px; transition: opacity .2s; }
+.hours.cargando { opacity: .4; }
+
+.days { display: flex; gap: 8px; margin-inline: -2px; padding: 2px 2px 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.day { flex: 0 0 auto; scroll-snap-align: start; }
+.day span { width: 64px; min-height: 82px; align-content: center; padding: 8px 4px; }
+.day b { font-family: var(--serif); font-size: 25px; font-weight: 400; line-height: 1.15; }
+.day small { font-size: 12px; font-weight: 500; line-height: 1.3; }
+.day input:checked + span b { color: var(--copper-soft); }
+.booking-other { display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.booking-form input:not([type=radio], [type=checkbox]), .booking-form textarea {
+  min-height: 48px; padding: 10px 14px; border: 1px solid #9c8f7f; border-radius: 0; background: #fff; color: var(--ink); font: inherit; font-size: 16px;
+}
+.booking-data { display: grid; gap: 16px; }
+.booking-data label:not(.check) { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.booking-data label > small { color: var(--muted); font-weight: 400; }
+.booking-data input:not([type=checkbox]), .booking-data textarea { width: 100%; resize: vertical; }
+.booking-data .trampa { position: absolute; left: -9999px; }
+.check { display: flex; align-items: flex-start; gap: 12px; color: var(--muted); font-size: 14px; line-height: 1.5; cursor: pointer; }
+.check input { flex-shrink: 0; width: 22px; height: 22px; margin: 0; accent-color: var(--tobacco); }
+.booking-error { color: #9b2c1c; font-size: 14.5px; font-weight: 600; }
+.booking-error:not(:empty) { margin-bottom: 14px; }
+.booking-send { width: 100%; }
+.booking-send:disabled { background: var(--cream); color: #6f6558; cursor: not-allowed; }
+
+.booking-form.is-done > :not(.booking-done) { display: none; }
+.booking-done { padding: clamp(10px, 3vw, 34px) 0; outline: none; animation: rise-in .7s var(--ease) both; }
+.booking-done .kicker { color: var(--tobacco); }
+.booking-done h3 { margin: 16px 0 10px; font-family: var(--serif); font-size: clamp(34px, 5vw, 52px); font-style: italic; font-weight: 350; line-height: 1.05; }
+.booking-ref { margin-top: 24px; padding: 16px 18px; background: var(--cream); font-size: 15px; }
+.booking-ref strong { margin-left: 8px; font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: .04em; white-space: nowrap; }
+.booking-done-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+
+@media (min-width: 560px) { .booking-data { grid-template-columns: 1fr 1fr; } .booking-data legend { margin-bottom: 0; } .booking-data .full { grid-column: 1 / -1; } }
+@media (min-width: 980px) {
+  .booking-grid { grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  .booking-copy { position: sticky; top: calc(var(--nav-h) + 40px); }
+}
+
+button.button-line { background: transparent; }
+button.button-line:hover { background: var(--ink); }
+.booking-talk { margin-top: 10px; padding: 8px 0; border: 0; background: none; color: var(--copper-soft); font-size: 15px; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+/* Mientras se rellena la reserva, el botón flotante no estorba */
+.voice-launcher.is-visible.is-aside { opacity: 0; transform: translateY(16px); pointer-events: none; }
+
+/* ---------- Asistente ---------- */
+.chat-overlay {
+  position: fixed; inset: 0; z-index: 100; display: flex; justify-content: flex-end;
+  background: rgba(15,13,10,.5); opacity: 0; visibility: hidden;
+  transition: opacity .35s var(--ease), visibility 0s linear .45s;
+}
+.chat-overlay.open { opacity: 1; visibility: visible; transition: opacity .35s var(--ease); }
+.chat {
+  display: flex; flex-direction: column; width: 100%; max-width: 460px; height: 100dvh;
+  background: var(--paper); color: var(--ink);
+  transform: translateX(100%); transition: transform .55s var(--ease-expo);
+}
+.chat-overlay.open .chat { transform: none; }
+.chat-head { display: flex; align-items: center; gap: 8px; padding: calc(16px + env(safe-area-inset-top)) 16px 16px 22px; background: var(--carbon); color: var(--ivory); border-bottom: 2px solid var(--copper); }
+.chat-head > div { flex: 1; }
+.chat-head h2 { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 400; line-height: 1.2; }
+.chat-head h2 em { color: var(--copper-soft); font-weight: 300; }
+.chat-kicker { display: flex; align-items: center; gap: 8px; color: var(--muted-light); font-size: 12px; }
+.chat-kicker i { width: 7px; height: 7px; border-radius: 50%; background: #8fb573; }
+.chat-round { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-light); border-radius: 50%; background: none; cursor: pointer; transition: background-color .25s, color .25s; }
+.chat-round[hidden], .chat-mic[hidden] { display: none; }
+.chat-round:hover { background: var(--walnut); }
+.chat-round[aria-pressed="true"] { background: var(--copper); color: var(--carbon); }
+.chat-log { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 22px 18px 12px; overflow-y: auto; overscroll-behavior: contain; }
+.chat-log > :first-child { margin-top: auto; }
+.msg { max-width: 86%; padding: 11px 15px; font-size: 15.5px; line-height: 1.55; overflow-wrap: anywhere; animation: rise-in .4s var(--ease) both; }
+.msg-el { align-self: flex-start; background: var(--cream); border-radius: 2px 14px 14px 14px; }
+.msg-yo { align-self: flex-end; background: var(--ink); color: var(--ivory); border-radius: 14px 2px 14px 14px; }
+.msg-wait { display: flex; gap: 5px; padding: 17px 16px; }
+.msg-wait i { width: 6px; height: 6px; border-radius: 50%; background: var(--tobacco); animation: puntos 1s infinite alternate; }
+.msg-wait i:nth-child(2) { animation-delay: .2s; } .msg-wait i:nth-child(3) { animation-delay: .4s; }
+@keyframes puntos { from { opacity: .25; } to { opacity: 1; transform: translateY(-3px); } }
+.chat-card { align-self: stretch; flex-shrink: 0; padding: 18px; border: 1px solid var(--line); background: #fff; animation: rise-in .5s var(--ease) both; }
+.chat-card.is-done { border-color: var(--copper); }
+.chat-card-title { margin-bottom: 8px; font-family: var(--serif); font-size: 20px; }
+.chat-card dl > div { display: flex; justify-content: space-between; gap: 18px; padding: 7px 0; border-top: 1px dotted var(--line); font-size: 14.5px; }
+.chat-card dt { color: var(--muted); } .chat-card dd { text-align: right; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.chat-card-legal { margin-top: 10px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.chat-card-link { display: inline-block; margin-top: 10px; color: var(--tobacco); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.chat-options { display: flex; flex-wrap: wrap; gap: 8px; max-height: 168px; padding: 6px 18px 12px; overflow-y: auto; }
+.opt { position: relative; display: inline-flex; align-items: center; min-height: 42px; padding: 0 15px; border: 1px solid var(--copper); border-radius: 21px; background: transparent; color: #5c3d28; font-size: 14px; font-weight: 600; cursor: pointer; animation: rise-in .4s var(--ease) both; animation-delay: calc(var(--i, 0) * 30ms); transition: background-color .2s, color .2s; }
+.opt:hover { background: var(--ink); color: var(--ivory); }
+.opt-link { border-color: var(--line); }
+.opt-date { border-style: dashed; }
+.opt-date input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.opt-date:focus-within { outline: 2px solid var(--copper); outline-offset: 2px; }
+.chat-form { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.chat-form input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid #9c8f7f; border-radius: 24px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+.chat-mic, .chat-send { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border: 0; border-radius: 50%; cursor: pointer; transition: background-color .25s; }
+.chat-mic { background: var(--cream); color: var(--tobacco); }
+.chat-mic.is-on { background: var(--tobacco); color: var(--ivory); animation: pulse 1.5s infinite; }
+.chat-send { background: var(--copper); color: var(--carbon); }
+.chat-send:hover { background: var(--copper-soft); }
+.chat-legal { padding: 0 18px calc(12px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 12px; line-height: 1.45; }
+.chat-legal a { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+@media (max-width: 599px) { .chat { max-width: none; } }
+
+/* En el móvil, el formulario va antes que la comanda */
+@media (max-width: 979px) {
+  .booking-copy { display: contents; }
+  .booking-copy > * { margin-block: 0; }
+  .booking-grid { gap: 20px; }
+  .booking-form { order: 2; margin-top: 12px; }
+  .ticket-wrap { order: 3; justify-self: center; width: 100%; max-width: 340px; margin-top: 20px; }
+}

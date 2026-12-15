@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de reservas | El Mesón de la Oreja</title>
+  <meta name="theme-color" content="#15120e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/panel.css">
+</head>
+<body>
+  <main class="puerta" id="puerta">
+    <form id="entrar">
+      <p class="marca">El Mesón <em>de la Oreja</em></p>
+      <h1>Reservas</h1>
+      <label for="codigo">Código del panel</label>
+      <input id="codigo" type="password" autocomplete="current-password" autocapitalize="characters" required>
+      <p class="error" id="errorEntrar" role="alert"></p>
+      <button class="b b-fuerte" type="submit">Entrar</button>
+      <a href="/">Volver a la web</a>
+    </form>
+  </main>
+
+  <div class="app" id="app" hidden>
+    <header class="barra">
+      <p class="marca">El Mesón <em>de la Oreja</em></p>
+      <nav aria-label="Secciones del panel">
+        <button data-vista="dia" aria-current="page">Día</button>
+        <button data-vista="todas">Próximas</button>
+        <button data-vista="ajustes">Ajustes</button>
+      </nav>
+      <div class="barra-fin">
+        <button class="b b-cobre" id="nueva">Apuntar reserva</button>
+        <button class="b b-texto" id="salir">Salir</button>
+      </div>
+    </header>
+    <p class="aviso" id="avisoPrueba" hidden>Horario y mesas de prueba. Pon los de verdad en <button type="button" data-vista="ajustes">Ajustes</button> y el aviso desaparece también de la web.</p>
+    <main id="vista" tabindex="-1"></main>
+  </div>
+
+  <dialog id="dlg"></dialog>
+  <p class="tostada" id="tostada" role="status"></p>
+  <script src="/js/panel.js" type="module"></script>
+</body>
+</html>
